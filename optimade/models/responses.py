@@ -69,12 +69,10 @@ class EntryResponseOne(Success):
 
 
 class EntryResponseMany(Success):
-    data: Union[List[EntryResource], List[Dict[str, Any]]] = Field(
-        ..., uniqueItems=True
-    )
-    included: Optional[Union[List[EntryResource], List[Dict[str, Any]]]] = Field(
-        None, uniqueItems=True
-    )
+    data: Union[List[EntryResource], List[Dict[str, Any]]] = Field(...,
+        uniqueItems=True)
+    included: Optional[Union[List[EntryResource], List[Dict[str, Any]]]
+        ] = Field(None, uniqueItems=True)
 
 
 class LinksResponse(EntryResponseMany):

@@ -28,13 +28,8 @@ def update_file(filename: str, sub_line: Tuple[str, str], strip: str = None):
 @task
 def generate_openapi(_):
     """Update OpenAPI schema in file 'local_openapi.json'"""
-    from optimade.server.main import app
-
-    if not TOP_DIR.joinpath("openapi").exists():
-        os.mkdir(TOP_DIR.joinpath("openapi"))
-    with open(TOP_DIR.joinpath("openapi/local_openapi.json"), "w") as f:
-        json.dump(app.openapi(), f, indent=2)
-        print("", file=f)  # Empty EOL
+    """TODO: Implement this function"""
+    pass
 
 
 @task

@@ -37,9 +37,8 @@ class TransformerSkeleton(Transformer):  # pragma: no cover
         return "value_list"
 
     def value_zip(self, arg):
-        # value_zip: [ OPERATOR ] value ":" [ OPERATOR ] value (":" [ OPERATOR ] value)*
-        print("Node: ", "value_zip", arg)
-        return "value_zip"
+        """TODO: Implement this function"""
+        pass
 
     def value_zip_list(self, arg):
         # value_zip_list: value_zip ( "," value_zip )*

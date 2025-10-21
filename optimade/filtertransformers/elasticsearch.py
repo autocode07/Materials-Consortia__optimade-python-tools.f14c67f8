@@ -177,9 +177,8 @@ class Transformer(lark.Transformer):
         return ~o
 
     def cmp_op(self, args):
-        l, o, r = args
-        field, o, value = self._order_terms(l, o, r)
-        return self._query(field, o, value)
+        """TODO: Implement this function"""
+        pass
 
     def has_op(self, args):
         quantities, predicates = args

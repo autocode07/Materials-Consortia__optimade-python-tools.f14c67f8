@@ -14,7 +14,7 @@ from optimade.server.query_params import EntryListingQueryParams, SingleEntryQue
 from optimade.server.warnings import FieldValueNotRecognized
 
 
-class EntryCollection(ABC):
+class EntryCollection():
     """Backend-agnostic base class for querying collections of
     [`EntryResource`][optimade.models.entries.EntryResource]s."""
 

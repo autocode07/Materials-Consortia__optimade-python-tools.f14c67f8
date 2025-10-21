@@ -145,11 +145,8 @@ def unit_vector(x: Vector3D) -> Vector3D:
     return y / np.linalg.norm(y)
 
 
-def cellpar_to_cell(
-    cellpar: List[float],
-    ab_normal: Tuple[int, int, int] = (0, 0, 1),
-    a_direction: Tuple[int, int, int] = None,
-) -> List[Vector3D]:
+def cellpar_to_cell(cellpar: List[float], ab_normal: Tuple[int, int, int]=(
+    0, 0, 1), a_direction: Tuple[int, int, int]=None) ->List[Vector3D]:
     """Return a 3x3 cell matrix from `cellpar=[a,b,c,alpha,beta,gamma]`.
 
     Angles must be in degrees.
@@ -190,73 +187,8 @@ def cellpar_to_cell(
         [`lattice_vectors`][optimade.models.structures.StructureResourceAttributes.lattice_vectors] attribute.
 
     """
-    if globals().get("np", None) is None:
-        warn(NUMPY_NOT_FOUND)
-        return None
-
-    if a_direction is None:
-        if np.linalg.norm(np.cross(ab_normal, (1, 0, 0))) < 1e-5:
-            a_direction = (0, 0, 1)
-        else:
-            a_direction = (1, 0, 0)
-
-    # Define rotated X,Y,Z-system, with Z along ab_normal and X along
-    # the projection of a_direction onto the normal plane of Z.
-    a_direction_array = np.array(a_direction)
-    Z = unit_vector(ab_normal)
-    X = unit_vector(a_direction_array - np.dot(a_direction_array, Z) * Z)
-    Y = np.cross(Z, X)
-
-    # Express va, vb and vc in the X,Y,Z-system
-    alpha, beta, gamma = 90.0, 90.0, 90.0
-    if isinstance(cellpar, (int, float)):
-        a = b = c = cellpar
-    elif len(cellpar) == 1:
-        a = b = c = cellpar[0]
-    elif len(cellpar) == 3:
-        a, b, c = cellpar
-    else:
-        a, b, c, alpha, beta, gamma = cellpar
-
-    # Handle orthorhombic cells separately to avoid rounding errors
-    eps = 2 * np.spacing(90.0, dtype=np.float64)  # around 1.4e-14
-    # alpha
-    if abs(abs(alpha) - 90) < eps:
-        cos_alpha = 0.0
-    else:
-        cos_alpha = np.cos(alpha * np.pi / 180.0)
-    # beta
-    if abs(abs(beta) - 90) < eps:
-        cos_beta = 0.0
-    else:
-        cos_beta = np.cos(beta * np.pi / 180.0)
-    # gamma
-    if abs(gamma - 90) < eps:
-        cos_gamma = 0.0
-        sin_gamma = 1.0
-    elif abs(gamma + 90) < eps:
-        cos_gamma = 0.0
-        sin_gamma = -1.0
-    else:
-        cos_gamma = np.cos(gamma * np.pi / 180.0)
-        sin_gamma = np.sin(gamma * np.pi / 180.0)
-
-    # Build the cell vectors
-    va = a * np.array([1, 0, 0])
-    vb = b * np.array([cos_gamma, sin_gamma, 0])
-    cx = cos_beta
-    cy = (cos_alpha - cos_beta * cos_gamma) / sin_gamma
-    cz_sqr = 1.0 - cx * cx - cy * cy
-    assert cz_sqr >= 0
-    cz = np.sqrt(cz_sqr)
-    vc = c * np.array([cx, cy, cz])
-
-    # Convert to the Cartesian x,y,z-system
-    abc = np.vstack((va, vb, vc))
-    T = np.vstack((X, Y, Z))
-    cell = np.dot(abc, T)
-
-    return cell
+    """TODO: Implement this function"""
+    pass
 
 
 def _pad_iter_of_iters(

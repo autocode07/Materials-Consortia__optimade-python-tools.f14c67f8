@@ -795,13 +795,8 @@ The properties of the species are found in the property `species`.
 
     @validator("species")
     def validate_species(cls, v):
-        all_species = [_.name for _ in v]
-        unique_species = set(all_species)
-        if len(all_species) != len(unique_species):
-            raise ValueError(
-                f"Species MUST be unique based on their 'name'. Found species names: {all_species}"
-            )
-        return v
+        """TODO: Implement this function"""
+        pass
 
     @validator("structure_features", always=True)
     def validate_structure_features(cls, v, values):
